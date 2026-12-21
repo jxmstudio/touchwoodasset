@@ -16,6 +16,11 @@ import { Button } from '@/components/ui/button'
 import { FadeIn } from '@/components/ui/fade-in'
 import { StorageUnit, archiveFacility } from '@/data/storage-units'
 import {
+  formatDate,
+  getUpcomingDate,
+  useMelbourneToday,
+} from '@/lib/availability'
+import {
   MapPin,
   Maximize2,
   ArrowLeft,
@@ -51,6 +56,7 @@ export function StorageUnitDetailClient({
   unit,
 }: StorageUnitDetailClientProps) {
   const [selectedImage, setSelectedImage] = useState(0)
+  const upcomingDate = getUpcomingDate(unit, useMelbourneToday())
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -291,7 +297,16 @@ export function StorageUnitDetailClient({
 
                     {/* Status Info */}
                     <div className="pt-6 border-t">
-                      {unit.status === 'AVAILABLE' ? (
+                      {unit.status === 'AVAILABLE' && upcomingDate ? (
+                        <div className="text-center">
+                          <div className="text-green-600 font-semibold mb-2">
+                            Available from {formatDate(upcomingDate)}
+                          </div>
+                          <p className="text-sm text-gray-600">
+                            Enquire now to secure this unit
+                          </p>
+                        </div>
+                      ) : unit.status === 'AVAILABLE' ? (
                         <div className="text-center">
                           <div className="text-green-600 font-semibold mb-2">
                             ✓ Available Now
@@ -300,14 +315,10 @@ export function StorageUnitDetailClient({
                             This unit is ready for immediate lease
                           </p>
                         </div>
-                      ) : unit.availableFrom ? (
+                      ) : upcomingDate ? (
                         <div className="text-center">
                           <div className="text-primary font-semibold mb-2">
-                            Available from{' '}
-                            {new Date(unit.availableFrom).toLocaleDateString(
-                              'en-AU',
-                              { day: 'numeric', month: 'long', year: 'numeric' }
-                            )}
+                            Available from {formatDate(upcomingDate)}
                           </div>
                           <p className="text-sm text-gray-600">
                             Currently tenanted — enquire now to secure it for

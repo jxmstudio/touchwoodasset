@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { listings } from '@/data/listings'
 import { storageUnits, archiveFacility } from '@/data/storage-units'
+import { AvailableDate } from '@/components/listings/AvailableDate'
 import { MapPin, Car, Package, ArrowRight, Phone } from 'lucide-react'
 
 interface SuburbConfig {
@@ -188,7 +189,7 @@ export default function LocationPage({ params }: LocationPageProps) {
               <div className="flex items-center gap-3 mb-8">
                 <div className="h-8 w-1 bg-green-600 rounded-full" />
                 <h2 className="text-2xl font-bold text-gray-900">
-                  Available Now in {config.displayName}
+                  Available in {config.displayName}
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -240,6 +241,7 @@ export default function LocationPage({ params }: LocationPageProps) {
                         {unit.price != null ? `$${unit.price}/mo` : 'Contact for price'}
                       </span>
                     </div>
+                    <AvailableDate availableFrom={unit.availableFrom} holidayHold={unit.holidayHold} />
                     <p className="text-xs text-gray-500 mt-2 line-clamp-1">{unit.description}</p>
                   </Link>
                 ))}
@@ -356,6 +358,7 @@ function ListingCard({
             </span>
           )}
         </div>
+        <AvailableDate holidayHold={listing.holidayHold} />
         <h3 className="font-semibold text-gray-900 mb-1 line-clamp-2 group-hover:text-primary transition-colors text-sm">
           {listing.title}
         </h3>

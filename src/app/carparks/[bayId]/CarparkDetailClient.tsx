@@ -15,6 +15,11 @@ import { Button } from '@/components/ui/button'
 import { FadeIn } from '@/components/ui/fade-in'
 import { CarparkBay } from '@/data/carparks'
 import {
+  formatDate,
+  getUpcomingDate,
+  useMelbourneToday,
+} from '@/lib/availability'
+import {
   MapPin,
   ArrowLeft,
   CheckCircle,
@@ -54,6 +59,7 @@ const STATUS_BADGE: Record<string, { label: string; className: string }> = {
 
 export function CarparkDetailClient({ bay }: CarparkDetailClientProps) {
   const [selectedImage, setSelectedImage] = useState(0)
+  const upcomingDate = getUpcomingDate(bay, useMelbourneToday())
   const badge = STATUS_BADGE[bay.status] ?? STATUS_BADGE.AVAILABLE
 
   return (
@@ -274,16 +280,10 @@ export function CarparkDetailClient({ bay }: CarparkDetailClientProps) {
 
                     {/* Status Info */}
                     <div className="pt-6 border-t">
-                      {bay.status === 'AVAILABLE' &&
-                      bay.availableFrom &&
-                      new Date(bay.availableFrom) > new Date() ? (
+                      {bay.status === 'AVAILABLE' && upcomingDate ? (
                         <div className="text-center">
                           <div className="text-green-600 font-semibold mb-2">
-                            Available from{' '}
-                            {new Date(bay.availableFrom).toLocaleDateString(
-                              'en-AU',
-                              { day: 'numeric', month: 'long', year: 'numeric' }
-                            )}
+                            Available from {formatDate(upcomingDate)}
                           </div>
                           <p className="text-sm text-gray-600">
                             Enquire now to secure this bay
@@ -298,14 +298,10 @@ export function CarparkDetailClient({ bay }: CarparkDetailClientProps) {
                             This bay is ready for immediate lease
                           </p>
                         </div>
-                      ) : bay.availableFrom ? (
+                      ) : upcomingDate ? (
                         <div className="text-center">
                           <div className="text-primary font-semibold mb-2">
-                            Available from{' '}
-                            {new Date(bay.availableFrom).toLocaleDateString(
-                              'en-AU',
-                              { day: 'numeric', month: 'long', year: 'numeric' }
-                            )}
+                            Available from {formatDate(upcomingDate)}
                           </div>
                           <p className="text-sm text-gray-600">
                             Currently tenanted — enquire now to secure it

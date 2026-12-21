@@ -25,6 +25,7 @@ export interface StorageUnit {
   floor: string
   clearance?: string
   availableFrom?: string // ISO date string
+  holidayHold?: boolean // see HOLIDAY_HOLD in src/lib/availability.ts
 }
 
 const SHARED_FEATURES = [
@@ -80,6 +81,7 @@ export const storageUnits: StorageUnit[] = [
     sizeCategory: '9sqm',
     price: 270,
     status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/D21.601/D21.601 (9sqm internal + furniture).jpg',
       '/D21.601/D21.601 (9sqm internal).jpg',
@@ -87,7 +89,7 @@ export const storageUnits: StorageUnit[] = [
     ],
     videoUrl: 'https://youtu.be/TiuMUXBnq14',
     description:
-      'Large storage unit at The Archive, 601 Little Collins Street. Ideal for business inventory or large furniture. Available now.',
+      'Large storage unit at The Archive, 601 Little Collins Street. Ideal for business inventory or large furniture.',
     features: SHARED_FEATURES,
     floor: 'Level 3',
   },
@@ -413,12 +415,14 @@ export const storageUnits: StorageUnit[] = [
     floor: 'Level 4',
   },
   {
+    // 2.4 sqm, $90/month, Available per client sheet 21 Dec 2026 (was 2.2 sqm, $80, Leased).
     id: 'archive-unit-e86',
     unitNumber: 'E86',
-    size: 2.2,
+    size: 2.4,
     sizeCategory: '2sqm',
-    price: 80,
-    status: 'LEASED',
+    price: 90,
+    status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/E86.601/E86.601 (internal +furniture 2.2sqm).jpg',
       '/E86.601/E86.601 (internal).jpg',
@@ -542,13 +546,14 @@ export const storageUnits: StorageUnit[] = [
     sizeCategory: '10sqm+',
     price: 400,
     status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/F5.601/F5.601 (internal + furniture + shelvings).jpg',
       '/F5.601/Loading & Lift.jpg',
     ],
     videoUrl: 'https://youtu.be/_-uCQjrsvEE',
     description:
-      'Large storage unit at The Archive, 601 Little Collins Street. Ideal for business inventory or large furniture. Available now.',
+      'Large storage unit at The Archive, 601 Little Collins Street. Ideal for business inventory or large furniture.',
     features: SHARED_FEATURES,
     floor: 'Level 5',
   },
@@ -560,12 +565,13 @@ export const storageUnits: StorageUnit[] = [
     sizeCategory: '5sqm',
     price: 200,
     status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/F36.601/F36.601 (internal 5.2sqm).jpg',
       '/F36.601/Loading & Lift.jpg',
     ],
     description:
-      'Mid-size storage unit at The Archive, 601 Little Collins Street. Available now.',
+      'Mid-size storage unit at The Archive, 601 Little Collins Street.',
     features: SHARED_FEATURES,
     floor: 'Level 5',
   },
@@ -588,13 +594,14 @@ export const storageUnits: StorageUnit[] = [
     floor: 'Level 5',
   },
   {
-    // Leased per client email 22 Oct 2026 (not on the current availability list).
+    // 5 sqm, Available per client sheet 21 Dec 2026 (was 5.2 sqm, Leased).
     id: 'archive-unit-f52',
     unitNumber: 'F52',
-    size: 5.2,
+    size: 5,
     sizeCategory: '5sqm',
     price: 180,
-    status: 'LEASED',
+    status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/F52.601/F52 (internal + furniture).jpg',
       '/F52.601/F52 (5.2sqm internal).jpg',
@@ -680,13 +687,14 @@ export const storageUnits: StorageUnit[] = [
     sizeCategory: '3sqm',
     price: 120,
     status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/F76.601/F76.601 (internal + furniture).jpg',
       '/F76.601/F76.601 (internal).jpg',
       '/F76.601/Loading & Lift.jpg',
     ],
     description:
-      'Secure 3.2 sqm storage unit at The Archive, 601 Little Collins Street. Available now.',
+      'Secure 3.2 sqm storage unit at The Archive, 601 Little Collins Street.',
     features: SHARED_FEATURES,
     floor: 'Level 5',
   },
@@ -730,17 +738,17 @@ export const storageUnits: StorageUnit[] = [
     floor: 'Level 5',
   },
   {
-    // 4 sqm, $150/month, Available per client email 22 Oct 2026 (site previously
-    // had 2.2 sqm, $80).
+    // 6.1 sqm, $150/month per client sheet 21 Dec 2026 (was 4 sqm per 22 Oct 2026 email).
     id: 'archive-unit-f98',
     unitNumber: 'F98',
-    size: 4,
-    sizeCategory: '4sqm',
+    size: 6.1,
+    sizeCategory: '6sqm',
     price: 150,
     status: 'AVAILABLE',
+    holidayHold: true,
     images: ['/F98.601/With stuff Img.jpeg', '/F98.601/Empty Img.jpeg'],
     description:
-      'Secure 4 sqm storage unit at The Archive, 601 Little Collins Street. Available now.',
+      'Secure 6.1 sqm storage unit at The Archive, 601 Little Collins Street.',
     features: SHARED_FEATURES,
     floor: 'Level 5',
   },
@@ -841,13 +849,14 @@ export const storageUnits: StorageUnit[] = [
     sizeCategory: '3sqm',
     price: 120,
     status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/F76.601/F76.601 (internal + furniture).jpg',
       '/F76.601/F76.601 (internal).jpg',
       '/F76.601/Loading & Lift.jpg',
     ],
     description:
-      'Secure 3.2 sqm storage unit at The Archive, 601 Little Collins Street. Available now.',
+      'Secure 3.2 sqm storage unit at The Archive, 601 Little Collins Street.',
     features: SHARED_FEATURES,
     floor: 'Level 5',
   },
@@ -910,12 +919,14 @@ export const storageUnits: StorageUnit[] = [
     floor: 'Level 7',
   },
   {
+    // $300/month per client sheet 21 Dec 2026 (was $280 per Eamon, 23 Oct 2026).
     id: 'archive-unit-h43',
     unitNumber: 'H43',
     size: 9,
     sizeCategory: '9sqm',
-    price: 280, // per Eamon's 23 Oct 2026 reply (was $300)
+    price: 300,
     status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/H43.601/H43.601 (internal + furniture).jpg',
       '/H43.601/H43.601 (internal 9sqm).jpg',
@@ -923,7 +934,7 @@ export const storageUnits: StorageUnit[] = [
     ],
     videoUrl: 'https://youtu.be/xjfx2vxAbhM',
     description:
-      'Large storage unit at The Archive, 601 Little Collins Street. Ideal for business inventory or large furniture. Available now.',
+      'Large storage unit at The Archive, 601 Little Collins Street. Ideal for business inventory or large furniture.',
     features: SHARED_FEATURES,
     floor: 'Level 7',
   },
@@ -963,6 +974,88 @@ export const storageUnits: StorageUnit[] = [
       'Secure 7 sqm storage unit at The Archive, 601 Little Collins Street.',
     features: SHARED_FEATURES,
     floor: 'Level 5',
+  },
+  {
+    // Available per client sheet 21 Dec 2026 (4 sqm, $150/month).
+    // Photos still to come: replace /F5.jpg once they arrive.
+    id: 'archive-unit-d36',
+    unitNumber: 'D36',
+    size: 4,
+    sizeCategory: '4sqm',
+    price: 150,
+    status: 'AVAILABLE',
+    holidayHold: true,
+    images: ['/F5.jpg'],
+    description:
+      'Secure 4 sqm storage unit at The Archive, 601 Little Collins Street.',
+    features: SHARED_FEATURES,
+    floor: 'Level 3',
+  },
+  {
+    // Available per client sheet 21 Dec 2026 (4 sqm, $150/month).
+    // Photos still to come: replace /F5.jpg once they arrive.
+    id: 'archive-unit-d37',
+    unitNumber: 'D37',
+    size: 4,
+    sizeCategory: '4sqm',
+    price: 150,
+    status: 'AVAILABLE',
+    holidayHold: true,
+    images: ['/F5.jpg'],
+    description:
+      'Secure 4 sqm storage unit at The Archive, 601 Little Collins Street.',
+    features: SHARED_FEATURES,
+    floor: 'Level 3',
+  },
+  {
+    // Available per client sheet 21 Dec 2026 (3.1 sqm, $110/month).
+    // Photos still to come: replace /F5.jpg once they arrive.
+    id: 'archive-unit-d73',
+    unitNumber: 'D73',
+    size: 3.1,
+    sizeCategory: '3sqm',
+    price: 110,
+    status: 'AVAILABLE',
+    holidayHold: true,
+    images: ['/F5.jpg'],
+    description:
+      'Secure 3.1 sqm storage unit at The Archive, 601 Little Collins Street.',
+    features: SHARED_FEATURES,
+    floor: 'Level 3',
+  },
+  {
+    // Available per client sheet 21 Dec 2026 (6 sqm, $220/month).
+    // Photos still to come: replace /F5.jpg once they arrive.
+    id: 'archive-unit-f32',
+    unitNumber: 'F32',
+    size: 6,
+    sizeCategory: '6sqm',
+    price: 220,
+    status: 'AVAILABLE',
+    holidayHold: true,
+    images: ['/F5.jpg'],
+    description:
+      'Secure 6 sqm storage unit at The Archive, 601 Little Collins Street.',
+    features: SHARED_FEATURES,
+    floor: 'Level 5',
+  },
+  {
+    // Available per client sheet 21 Dec 2026 (6.1 sqm, $200/month).
+    // Relisted; previously taken down at the client's request.
+    // Photos still to come: replace /F5.jpg once they arrive.
+    id: 'archive-unit-g46',
+    unitNumber: 'G46',
+    size: 6.1,
+    sizeCategory: '6sqm',
+    price: 200,
+    status: 'AVAILABLE',
+    holidayHold: true,
+    images: ['/F5.jpg'],
+    videoUrl: 'https://youtu.be/Hi4pE0W-1s8',
+    description:
+      'Secure 6.1 sqm storage unit at The Archive, 601 Little Collins Street.',
+    features: SHARED_FEATURES,
+    floor: 'Level 6',
   },
 ]
 

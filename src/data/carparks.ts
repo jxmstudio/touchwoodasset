@@ -15,6 +15,7 @@ export interface CarparkBay {
   pricePeriod: 'per_month'
   status: 'AVAILABLE' | 'LEASED' | 'COMING_SOON'
   availableFrom?: string // ISO date
+  holidayHold?: boolean // see HOLIDAY_HOLD in src/lib/availability.ts
   images: string[]
   videoUrl?: string
   clearance?: string
@@ -43,6 +44,7 @@ function bay(b: {
   price?: number
   status?: CarparkBay['status']
   availableFrom?: string
+  holidayHold?: boolean
   images?: string[]
   videoUrl?: string
   clearance?: string
@@ -63,6 +65,7 @@ function bay(b: {
     pricePeriod: 'per_month',
     status: b.status ?? 'AVAILABLE',
     availableFrom: b.availableFrom,
+    holidayHold: b.holidayHold,
     images: b.images ?? [PLACEHOLDER],
     videoUrl: b.videoUrl,
     clearance: b.clearance,
@@ -99,7 +102,9 @@ export const carparkBays: CarparkBay[] = [
     address: '255 Drummond Street',
     suburb: 'Carlton',
     postcode: '3053',
-    status: 'LEASED', // per client email 15 Oct 2026
+    price: 240, // per client sheet 21 Dec 2026
+    status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/carparks/255-drummond-st-carlton/bay-265/1.jpeg',
       '/carparks/255-drummond-st-carlton/bay-265/2.jpeg',
@@ -108,7 +113,7 @@ export const carparkBays: CarparkBay[] = [
       '/carparks/255-drummond-st-carlton/bay-265/5.jpeg',
     ],
     description:
-      'Secure car park bay #265 at 255 Drummond Street, Carlton. Moments from Lygon Street, Melbourne University and RMIT. Contact us for pricing.',
+      'Secure car park bay #265 on Basement 2 at 255 Drummond Street, Carlton. Moments from Lygon Street, Melbourne University and RMIT.',
   }),
   bay({
     bayNumber: '271',
@@ -224,7 +229,6 @@ export const carparkBays: CarparkBay[] = [
   }),
   ...(
     [
-      ['710', 'jpeg'],
       ['749', 'jpeg'],
       ['753', 'png'],
       ['755', 'png'],
@@ -243,6 +247,22 @@ export const carparkBays: CarparkBay[] = [
       description: `Secure car park bay #${n} at 58 Franklin Street, Melbourne CBD. Near Queen Victoria Market, RMIT and Flagstaff Gardens. 24/7 swipe card access. Contact us for pricing.`,
     })
   ),
+  // Bay 710: periodic tenancy, available 2 Jan 2027 per client sheet 21 Dec 2026.
+  bay({
+    bayNumber: '710',
+    building: '58 Franklin Street',
+    buildingSlug: '58-franklin-st-melbourne',
+    address: '58 Franklin Street',
+    suburb: 'Melbourne',
+    postcode: '3000',
+    price: 240,
+    status: 'AVAILABLE',
+    availableFrom: '2027-01-02',
+    holidayHold: true,
+    images: ['/carparks/58-franklin-st-melbourne/bay-710/1.jpeg'],
+    description:
+      'Secure car park bay #710 on Level 7 at 58 Franklin Street, Melbourne CBD. Near Queen Victoria Market, RMIT and Flagstaff Gardens. 24/7 swipe card access.',
+  }),
   // Known bays at 58 Franklin (carried over from existing listings)
   bay({
     bayNumber: '729',
@@ -303,20 +323,22 @@ export const carparkBays: CarparkBay[] = [
     address: '20 Convention Centre Place',
     suburb: 'South Wharf',
     postcode: '3006',
-    // Available per client email 17 Sep 2026; Leased per client email 15 Oct 2026.
-    status: 'LEASED',
+    // Periodic tenancy, available 15 Jan 2027 per client sheet 21 Dec 2026.
+    price: 230,
+    status: 'AVAILABLE',
+    availableFrom: '2027-01-15',
+    holidayHold: true,
     images: [
       '/carparks/20-convention-centre-pl-south-wharf/bay-c7/1.png',
       '/carparks/20-convention-centre-pl-south-wharf/bay-c7/2.png',
       '/carparks/20-convention-centre-pl-south-wharf/bay-c7/3.png',
     ],
     description:
-      'Secure car park bay C7 (carpark #35) at 20 Convention Centre Place, South Wharf. Next to MCEC, DFO South Wharf and the Yarra promenade. Contact us for pricing.',
+      'Secure car park bay C7 (carpark #35) on Level 1 at 20 Convention Centre Place, South Wharf. Next to MCEC, DFO South Wharf and the Yarra promenade.',
   }),
   ...(
     [
       ['C5', ['1.jpeg', '2.jpeg', '3.jpeg', '4.jpeg']],
-      ['C6', ['1.png', '2.png']],
       ['C8', ['1.png', '2.png', '3.png']],
     ] as const
   ).map(([n, files]) =>
@@ -335,6 +357,25 @@ export const carparkBays: CarparkBay[] = [
       description: `Secure car park bay ${n} at 20 Convention Centre Place, South Wharf. Next to MCEC, DFO South Wharf and the Yarra promenade. Contact us for pricing.`,
     })
   ),
+
+  // Bay C6: Leased until 31 Jan 2027 per client sheet 21 Dec 2026.
+  bay({
+    bayNumber: 'C6',
+    building: '20 Convention Centre Place',
+    buildingSlug: '20-convention-centre-pl-south-wharf',
+    address: '20 Convention Centre Place',
+    suburb: 'South Wharf',
+    postcode: '3006',
+    price: 220,
+    status: 'LEASED',
+    availableFrom: '2027-01-31',
+    images: [
+      '/carparks/20-convention-centre-pl-south-wharf/bay-c6/1.png',
+      '/carparks/20-convention-centre-pl-south-wharf/bay-c6/2.png',
+    ],
+    description:
+      'Secure car park bay C6 on Level 1 at 20 Convention Centre Place, South Wharf. Next to MCEC, DFO South Wharf and the Yarra promenade.',
+  }),
 
   // ── 180 City Road, Southbank ─────────────────────────────────────────────
   bay({
@@ -463,15 +504,16 @@ export const carparkBays: CarparkBay[] = [
     address: '11 Daly Street',
     suburb: 'South Yarra',
     postcode: '3141',
-    price: 240,
-    status: 'LEASED',
+    price: 230, // per client sheet 21 Dec 2026 (was $240)
+    status: 'AVAILABLE',
+    holidayHold: true,
     images: [
       '/carparks/11-daly-st-south-yarra/bay-593/bay.jpeg',
       '/carparks/11-daly-st-south-yarra/bay-593/bay-empty.jpeg',
       '/carparks/11-daly-st-south-yarra/bay-593/entrance.jpeg',
     ],
     description:
-      'Secure car park bay #593 at 11 Daly Street, South Yarra. Moments from Chapel Street and South Yarra Station.',
+      'Secure rooftop car park bay #593 at 11 Daly Street, South Yarra. Moments from Chapel Street and South Yarra Station.',
   }),
 
   // ── 211 Powlett Street, East Melbourne (Tribeca) ─────────────────────────
@@ -561,10 +603,11 @@ export const carparkBays: CarparkBay[] = [
     suburb: 'St Kilda',
     postcode: '3182',
     price: 220,
-    status: 'LEASED',
+    status: 'AVAILABLE', // per client sheet 21 Dec 2026
+    holidayHold: true,
     images: ['/carparks/135-fitzroy-st-st-kilda/bay-273/1.jpeg'],
     description:
-      'Secure car park bay #273 at 135 Fitzroy Street, St Kilda. Steps from the Fitzroy Street dining strip and St Kilda Beach.',
+      'Secure car park bay #273 on Level 2 at 135 Fitzroy Street, St Kilda. Steps from the Fitzroy Street dining strip and St Kilda Beach.',
   }),
   // Bay 270: no bay-specific photos supplied yet, so it uses the shared
   // building/street/car-park photos of 135 Fitzroy St (same files as 331/332).

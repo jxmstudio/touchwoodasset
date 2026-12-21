@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { StorageUnit } from '@/data/storage-units'
+import { AvailableDate } from '@/components/listings/AvailableDate'
 import { MapPin, Maximize2 } from 'lucide-react'
 
 interface ArchiveGridProps {
@@ -122,6 +123,14 @@ export function ArchiveGrid({ units, isLoading = false }: ArchiveGridProps) {
                 <p className="text-sm text-gray-600 line-clamp-2">
                   {unit.description}
                 </p>
+
+                {/* Upcoming availability date */}
+                {unit.status === 'AVAILABLE' && (
+                  <AvailableDate
+                    availableFrom={unit.availableFrom}
+                    holidayHold={unit.holidayHold}
+                  />
+                )}
 
                 {/* Price */}
                 <div className="pt-2 border-t border-gray-100">

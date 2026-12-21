@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { CarparkBay } from '@/data/carparks'
+import { AvailableDate } from '@/components/listings/AvailableDate'
 import { MapPin, Car } from 'lucide-react'
 
 interface CarparkGridProps {
@@ -95,6 +96,14 @@ export function CarparkGrid({ bays }: CarparkGridProps) {
                   <p className="text-sm text-gray-600 line-clamp-2">
                     {unit.description}
                   </p>
+
+                  {/* Upcoming availability date */}
+                  {unit.status === 'AVAILABLE' && (
+                    <AvailableDate
+                      availableFrom={unit.availableFrom}
+                      holidayHold={unit.holidayHold}
+                    />
+                  )}
 
                   <div className="pt-2 border-t border-gray-100">
                     {unit.price ? (

@@ -13,6 +13,7 @@ import {
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ListingItem } from '@/data/listings'
+import { AvailableDate } from '@/components/listings/AvailableDate'
 
 interface ListingDetailClientProps {
   listing: ListingItem
@@ -356,6 +357,7 @@ export function ListingDetailClient({ listing }: ListingDetailClientProps) {
                   {STATUS_LABELS[listing.status] ?? listing.status}
                 </span>
               </div>
+              <AvailableDate holidayHold={listing.holidayHold} />
 
               {/* Price */}
               {formatPrice() && (

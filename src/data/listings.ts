@@ -40,6 +40,7 @@ export interface ListingItem {
   spaces?: CarParkSpace[]
   agent?: { name: string; phone: string; email: string }
   category: ListingCategory
+  holidayHold?: boolean // see HOLIDAY_HOLD in src/lib/availability.ts
 }
 
 // Centralised listings dataset to be reused by list and detail pages
@@ -2053,10 +2054,11 @@ Property Code: 14110 - Please quote this number when phoning or texting.`,
     id: 'carpark-593-11-daly-st-south-yarra',
     slug: 'carpark-593-11-daly-st-south-yarra',
     title: 'Car Park – 593/11 Daly Street, South Yarra',
-    summary: 'Secure car park space in South Yarra — leased',
+    summary: 'Secure car park space in South Yarra',
     type: 'ANCILLARY',
-    status: 'LEASED',
-    price: 240,
+    status: 'FOR_RENT', // per client sheet 21 Dec 2026
+    holidayHold: true,
+    price: 230,
     pricePeriod: 'per_month',
     address: '593/11 Daly Street',
     suburb: 'South Yarra',
@@ -2191,9 +2193,10 @@ Property Code: 14110 - Please quote this number when phoning or texting.`,
     id: 'carpark-273-135-fitzroy-st-st-kilda',
     slug: 'carpark-273-135-fitzroy-st-st-kilda',
     title: 'Car Park – 273/135 Fitzroy Street, St Kilda',
-    summary: 'Secure car park space in St Kilda — leased',
+    summary: 'Secure car park space in St Kilda',
     type: 'ANCILLARY',
-    status: 'LEASED',
+    status: 'FOR_RENT', // per client sheet 21 Dec 2026
+    holidayHold: true,
     price: 220,
     pricePeriod: 'per_month',
     address: '273/135 Fitzroy Street',
